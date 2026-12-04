@@ -1,5 +1,7 @@
 # Wearable PPG HRV
 
+**Current release:** [v4.6 independent segment250](https://huggingface.co/datasets/snowballlab/HRV/tree/main/synced_3device_rawaligned_training_v4_6_stride30_rawslots_compact_20261124). See [release and results](docs/v46/CURRENT.md) and [research notes](https://github.com/Jqy1006/hrv-research-notes).
+
 正式代码保留两条独立流程：**HF raw-slot v1** 和 **v4.6 segment250**。两者只共享无版本含义的数值/IO工具；生成阶段均从原始 PPG、ECG 计算窗口，不读取另一版本的数据集。
 
 ## ECG annotation website (Cloudflare Pages)
@@ -58,7 +60,7 @@ python -m hrv.v46.model eval --dataset-dir /path/to/v46 --output-dir /path/to/re
 
 ECG从原始信号重新检测：Rodrigues2021、局部50ms、受保护启动上下文、固定G0/G1/G2和RR规则。参考输入保留明确批准的人审锚点修复、四个整窗例外和拒绝决定，按绝对时间匹配，不扩大人审范围。
 
-v4.6以每32窗一个NPZ分片保存，减少一次性内存；`dataset_manifest.json`列出分片。不要用旧整窗loader直接读取，应使用本版本的入口。`--limit`可作小规模检查，`--window-start-ms`可重建指定绝对时间窗口。HF版本仍保持原参与者NPZ格式。
+生成器以每32窗一个NPZ分片保存，`dataset_manifest.json`列出分片。发布版为每人一个NPZ；baseline入口逐窗口读取其大型数组，使用时须保留分段信息。`--limit`可作小规模检查，`--window-start-ms`可重建指定绝对时间窗口。HF版本仍保持原参与者NPZ格式。
 
 分段训练适配器也可用 `python -m hrv.v46.model train ... --folds ...`，只在train更新、val选模，不在test调参。此为新训练，不代表旧权重已重训完成。自己的研究模型入口见 `../research_workspace/models/mymodel.py`。
 
@@ -66,7 +68,7 @@ v4.6以每32窗一个NPZ分片保存，减少一次性内存；`dataset_manifest
 
 `python -m unittest discover -s tests` 检查切窗与版本依赖、缺口和RR邻接、masked loss及HF发布口径。迁移时固定源样例的数值对照记录见 `docs/RESTRUCTURE_VERIFICATION.json`。
 
-重构保持原科学规则；新的独立生成流程已进行固定样例验证，尚未全量重建20人数据或重新训练完整模型。现有冻结数据、标注、权重与正式数据指针保留原位。此前的版本封存脚本属于历史证据，不作为新入口。
+重构后的生成器后来用于独立重建已发布的20人 v4.6 数据；发布核验见 [当前版本说明](docs/v46/CURRENT.md)。此前的版本封存脚本属于历史证据，不作为新入口。
 
 ## 复查说明（2026-11-13）
 

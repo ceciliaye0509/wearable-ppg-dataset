@@ -1,6 +1,8 @@
 """Read HF participant NPZs or this package's bounded-size window shards."""
 from pathlib import Path
 import json
+import zipfile
+from .streaming_reader import BIG, iter_windows
 import numpy as np
 
 def iter_rows(directory,participant=None):
@@ -12,6 +14,13 @@ def iter_rows(directory,participant=None):
     else:
         files=sorted(directory.glob(f"*_{participant or 'P*'}.npz"))
     for path in files:
+        # The published participant-level v4.6 files contain very large arrays.
+        # Stream those fields; older datasets and generated shards keep their loader.
+        with zipfile.ZipFile(path) as archive:
+            streamed = set(k + '.npy' for k in BIG).issubset(archive.namelist()) and not manifest.exists()
+        if streamed:
+            yield from iter_windows(path)
+            continue
         with np.load(path,allow_pickle=True) as z:
             count=len(z["ppg_window_t0_ms"])
             small={k:z[k] for k in z.files}
