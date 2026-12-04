@@ -4,8 +4,8 @@ The [published independent segment250 release](https://huggingface.co/datasets/s
 
 PPG raw slots are unfiltered. Segment250 allows supported gaps up to 250 ms and guards newly created boundaries by 3 seconds. Consumers must honor segment plans and masks. The generated shards and published participant NPZs have different packaging. The baseline loader streams large arrays in the latter; only load trusted NPZ files because variable-length arrays use pickle.
 
-The frozen QPPGfast baseline uses 0.7–3.5 Hz, peak for Earring and foot for Ring/Watch, interval correction and no cross-segment successive differences. The [comparison table](../../results/v46/baseline_comparison.csv) uses 12,767 eligible windows as denominator and metrics on each channel's successful paired windows. Earring green: 12,580 successful, RMSSD MAE 29.22 ms / r 0.537, SDNN MAE 10.63 ms / r 0.852. Windows overlap.
+The earlier segment250 QPPGfast baseline uses 0.7–3.5 Hz, peak for Earring and foot for Ring/Watch, interval correction and no cross-segment successive differences. The [comparison table](../../results/v46/baseline_comparison.csv) uses 12,767 eligible windows as denominator and metrics on each channel's successful paired windows. Earring green: 12,580 successful, RMSSD MAE 29.22 ms / r 0.537, SDNN MAE 10.63 ms / r 0.852. Windows overlap.
 
-The [upstroke experiment](../../experiments/upstroke_boundary/README.md) is non-blind and uses a different strict-gap rule and ECG boundary candidate; it is not the frozen baseline. Differences cannot be attributed solely to the fiducial change.
+As of 2026-12-04, the [maximum-upstroke method](../frozen_slope_baseline/README.md) is the frozen baseline. Its reported evaluation is non-blind and uses a different strict-gap rule and ECG boundary candidate; differences cannot be attributed solely to the fiducial change.
 
 The release was compared window-by-window against an independent run for identity, eligibility, reason, peaks and HRV, and all serialized fields were read back. This does not establish beat-level clinical truth.

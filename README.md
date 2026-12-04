@@ -4,6 +4,10 @@
 
 正式代码保留两条独立流程：**HF raw-slot v1** 和 **v4.6 segment250**。两者只共享无版本含义的数值/IO工具；生成阶段均从原始 PPG、ECG 计算窗口，不读取另一版本的数据集。
 
+## Current frozen heuristic baseline (2026-12-04)
+
+The current baseline is **QPPGfast + maximum upstroke slope**, with strict 100 ms input support. See [method, usage and six-channel results](docs/frozen_slope_baseline/README.md). The `hrv.v46.baseline` command below is the earlier segment250 peak/foot baseline and remains available for historical comparisons.
+
 ## ECG annotation website (Cloudflare Pages)
 
 The maintained review website is [`review_platform/`](review_platform/README.md).
